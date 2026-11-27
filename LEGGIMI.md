@@ -1,12 +1,12 @@
 # Calendario dell'Avvento 2026
 
-Sito privato per un solo utente, con 24 porte che si aprono ogni giorno alle 04:00 (ora di Roma).
+Sito privato per un solo utente, con 25 porte che si aprono ogni giorno alle 04:00 (ora di Roma).
 
 ## Primo accesso
 1. Entra con email e password.
 2. Aggiungi i regali (foto, frasi, dediche, audio, link).
-3. Scegli il regalo del giorno 24: è fisso.
-4. Salva: la configurazione si blocca e i giorni 1–23 vengono assegnati a caso tra gli altri regali.
+3. Scegli il regalo del giorno 25: è fisso.
+4. Salva: la configurazione si blocca e i giorni 1–24 vengono assegnati a caso tra gli altri regali.
 
 ## Uso quotidiano
 - Clicca la porta del giorno. Le porte future mostrano un lucchetto.

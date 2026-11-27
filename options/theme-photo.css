@@ -1,0 +1,9 @@
+body{background:#2a1f1a}
+.grid{gap:0;max-width:538px;background:url("img/clip.jpg") 0 0/100% 100% no-repeat}
+.day{background:transparent;border:0;color:#fff;text-shadow:0 1px 3px #000}
+.day.open{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.day.lock{background:rgba(0,0,0,.45)}
+.day.special{background:rgba(184,50,42,.5);box-shadow:inset 0 0 0 2px #fff}
+.day:hover{transform:none}
+.panel{background:rgba(255,250,240,.95)}
+header h1,header p,footer{color:#fff;text-shadow:0 1px 4px #000}

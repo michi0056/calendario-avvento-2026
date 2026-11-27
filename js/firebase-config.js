@@ -12,5 +12,5 @@ export const firebaseConfig = {
 export const CALENDAR_YEAR = 2026;
 export const UNLOCK_HOUR = 4;          // le porte si aprono alle 04:00 di Roma
 export const TIMEZONE = "Europe/Rome";
-export const TOTAL_DAYS = 24;
+export const TOTAL_DAYS = 25;      // 25 porte, la 25 è fissa (Natale)
 export const MIN_REUSE_GAP = 3;        // una frase o un regalo torna solo dopo 3 giorni

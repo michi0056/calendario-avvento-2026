@@ -84,7 +84,7 @@ function paintDrafts() {
       <input data-k="title" placeholder="Titolo" value="${esc(g.title || "")}">
       <textarea data-k="content" rows="2" placeholder="Frase, dedica o testo">${esc(g.content || "")}</textarea>
       <input data-k="link" placeholder="Link (foto, audio su Drive, ecc.)" value="${esc(g.link || "")}">
-      <label class="meta"><input type="checkbox" data-k="last" ${g.last ? "checked" : ""}> Questo è il regalo del 24 (fisso)</label>
+      <label class="meta"><input type="checkbox" data-k="last" ${g.last ? "checked" : ""}> Questo è il regalo del 25 (fisso)</label>
       <button data-rm="${i}">Rimuovi</button>`;
     list.appendChild(row);
   });
@@ -119,7 +119,7 @@ $("gift-save").addEventListener("click", async () => {
   const valid = draftGifts.filter(g => g.title || g.content || g.link);
   if (valid.length < 2) { err.textContent = "Inserisci almeno 2 regali."; return; }
   const fixed = valid.filter(g => g.last);
-  if (fixed.length !== 1) { err.textContent = "Scegli esattamente un regalo per il 24."; return; }
+  if (fixed.length !== 1) { err.textContent = "Scegli esattamente un regalo per il 25."; return; }
   if (!confirm("Salvo e blocco la configurazione? Dopo non sarà più modificabile.")) return;
 
   $("gift-save").disabled = true;
@@ -131,7 +131,7 @@ $("gift-save").addEventListener("click", async () => {
     });
     ids.push({ id: ref.id, last: !!g.last });
   }
-  // Assegnazione: 24 fisso, 1–23 casuali tra gli altri (con intervallo minimo se pochi regali)
+  // Assegnazione: 25 fisso, 1–24 casuali tra gli altri (con intervallo minimo se pochi regali)
   const fixedId = ids.find(x => x.last).id;
   const others = ids.filter(x => !x.last).map(x => x.id);
   const assignments = assignRandom(others, { [TOTAL_DAYS]: fixedId });
@@ -155,8 +155,6 @@ function startCalendar() {
 function buildGrid() {
   const grid = $("grid");
   grid.querySelectorAll(".day").forEach(n => n.remove());
-  // 1 dicembre 2026 è martedì: due celle vuote prima di Lun → Mar
-  for (let i = 0; i < 1; i++) grid.appendChild(emptyCell());
   for (let d = 1; d <= TOTAL_DAYS; d++) {
     const el = document.createElement("div");
     el.className = "day";
@@ -186,7 +184,7 @@ function paintGrid() {
     el.classList.toggle("lock", !isOpen);
     el.classList.toggle("special", d === TOTAL_DAYS);
     el.classList.toggle("today", d === open);
-    el.querySelector(".ic").textContent = isOpen ? ICON[giftTypeOf(d)] || "🎁" : "";
+    el.querySelector(".ic").textContent = isOpen ? ICON[giftTypeOf(d)] || "🎁" : "🔒";
   });
   // Apre automaticamente la porta di oggi la prima volta che la vedi
   if (open > 0) ensureDayUnlocked(open);
@@ -253,7 +251,11 @@ function openDay(d) {
   const panel = $("pbody");
   $("tag").textContent = d <= open ? "Aperto" : `Si apre il ${d} dicembre alle 04:00`;
   $("ptitle").textContent = d <= open ? `Giorno ${d}` : `Porta ${d}`;
-  if (d > open) { panel.innerHTML = `<blockquote>Pazienta ancora un po' ✨</blockquote>`; return; }
+  if (d > open) {
+    panel.innerHTML = `<blockquote>Pazienta ancora un po' ✨</blockquote>`;
+    $("panel").classList.remove("hidden");
+    return;
+  }
 
   const giftId = setupDoc?.assignments?.[d];
   const g = gifts.find(x => x.id === giftId);
@@ -275,7 +277,13 @@ function openDay(d) {
     }
   }
   panel.innerHTML = html;
+  $("panel").classList.remove("hidden");
 }
+
+function closePanel() { $("panel").classList.add("hidden"); }
+$("close").addEventListener("click", closePanel);
+$("panel").addEventListener("click", e => { if (e.target.id === "panel") closePanel(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
 
 // Piccola esplosione di emoji una sola volta: leggera, senza animazioni continue
 function burst() {

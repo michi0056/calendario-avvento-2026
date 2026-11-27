@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temi calendario</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; padding: 28px 16px; min-height: 100vh; }
+  .hidden { display: none; }
+  h1 { text-align: center; margin: 0 0 6px; font-size: 2rem; }
+  .sub { text-align: center; font-style: italic; margin: 0 0 22px; opacity: .85; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+  .tile .n { font-weight: bold; }
+  .tile .ic { font-size: 1.3rem; line-height: 1; }
+  .tile.lock .ic { font-size: 1rem; opacity: .6; }
+  .tile.lock .ic::before { content: "🔒"; }
+  .tile.special::after { content: "🎁"; position: absolute; top: 2px; right: 4px; font-size: .9rem; }
+  .tile.today { outline: 3px dashed #f3c969; outline-offset: 3px; }
+  .note { text-align: center; font-size: .85rem; margin-top: 18px; opacity: .75; font-family: system-ui, sans-serif; }
+
+  /* ---------- A · Cartolina rossa (ispirata alla prima foto) ---------- */
+  body.a { background: #fff7e6; color: #5a1a14; }
+  body.a .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border: 4px solid #b8322a; background: #b8322a; }
+  body.a .tile { background: #fffdf6; border: 2px solid #b8322a; aspect-ratio: 1; font-size: 1.6rem; }
+  body.a .tile .n { color: #b8322a; font-size: 1.9rem; font-family: "Trebuchet MS", sans-serif; }
+  body.a .tile.open .n { color: #b8322a; }
+  body.a .tile.lock { background: #f3e6d2; }
+  body.a .tile.special { background: #2f6b4f; color: #fffdf6; }
+  body.a .tile.special .n { color: #fffdf6; }
+
+  /* ---------- B · Sacchetti di juta con luci (ispirata alla seconda foto) ---------- */
+  body.b { background: #6b4f36; color: #fbeccf; }
+  body.b .lights { height: 26px; background: radial-gradient(circle, #ffd76a 3px, transparent 4px) 0 0/34px 26px repeat-x; margin-bottom: 14px; filter: drop-shadow(0 0 4px #ffd76a); }
+  body.b .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px 10px; }
+  body.b .tile { aspect-ratio: 0.9; background: #b99570; border-radius: 4px 4px 14px 14px; border-top: 3px solid #7d5b3c; box-shadow: inset 0 0 0 2px #a07d56, 0 4px 6px rgba(0,0,0,.3); color: #3b2a1b; font-family: "Trebuchet MS", sans-serif; }
+  body.b .tile .n { font-size: 1.5rem; }
+  body.b .tile.lock { background: #8c6d4e; color: #e9d7b8; }
+  body.b .tile.open { background: #d9b98a; }
+  body.b .tile.special { background: #c9302c; color: #fff; }
+
+  /* ---------- C · Albero di palline ---------- */
+  body.c { background: #0f2a20; color: #fff8ec; }
+  body.c .tree { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  body.c .row { display: flex; gap: 10px; justify-content: center; }
+  body.c .tile { width: 58px; height: 58px; border-radius: 50%; color: #fff8ec; font-family: system-ui, sans-serif; box-shadow: inset -6px -8px 0 rgba(0,0,0,.25), 0 3px 6px rgba(0,0,0,.4); }
+  body.c .tile .n { font-size: 1.05rem; }
+  body.c .tile.lock { background: #355a49; }
+  body.c .tile.open { background: radial-gradient(circle at 35% 30%, #ff8a80, #b8322a 60%); }
+  body.c .tile.open:nth-child(3n) { background: radial-gradient(circle at 35% 30%, #fff1a8, #d9a441 60%); color: #2b2420; }
+  body.c .tile.special { background: radial-gradient(circle at 35% 30%, #fff, #f3c969 60%); color: #2b2420; width: 66px; height: 66px; }
+  body.c .tile.special::after { top: -4px; right: -4px; }
+
+  /* ---------- D · Casette del villaggio ---------- */
+  body.d { background: linear-gradient(#1d3557, #2e4a6b 60%, #e8f1f8 60%, #dbe7f1); color: #1d2a3a; }
+  body.d .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px 10px; }
+  body.d .tile { position: relative; aspect-ratio: 1; margin-top: 16px; background: #f7efe2; border: 3px solid #5a3e2b; border-radius: 2px; color: #4a2e1d; font-family: system-ui, sans-serif; }
+  body.d .tile::before { content: ""; position: absolute; top: -26px; left: -6px; right: -6px; height: 24px; background: #ffffff; clip-path: polygon(50% 0, 100% 100%, 0 100%); border-bottom: 0; }
+  body.d .tile .n { font-size: 1.4rem; }
+  body.d .tile.lock { background: #5b4a3d; color: #e9d7b8; }
+  body.d .tile.lock::before { background: #9fb2c2; }
+  body.d .tile.open { background: #ffe9a8; }
+  body.d .tile.open .n { color: #8a3b1f; }
+  body.d .tile.special { background: #b8322a; color: #fff8ec; }
+  body.d .tile.special::after { content: "⭐"; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎄 Calendario dell'Avvento</h1>
+  <p class="sub" id="tema-nome"></p>
+  <div id="board"></div>
+  <p class="note">Dati di esempio · porte 1–4 aperte · la 25 è il regalo fisso</p>
+</div>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const theme = q.get('theme') || 'a';
+  const names = {a:'A · Cartolina rossa', b:'B · Sacchetti di juta con luci', c:'C · Albero di palline', d:'D · Casette del villaggio'};
+  document.body.className = theme;
+  document.getElementById('tema-nome').textContent = names[theme];
+
+  // Stesso motore dell'app: porte aperte fino a OPEN, 25 giorni, giorno fisso 25
+  const TOTAL = 25, OPEN = 4, TODAY = 4;
+  const ICON = {1:'📷',2:'✉️',3:'🎵',4:'💌',5:'🎁'};
+  const board = document.getElementById('board');
+
+  if (theme === 'b') {
+    const l = document.createElement('div'); l.className = 'lights'; board.appendChild(l);
+  }
+  if (theme === 'c') {
+    // Albero: righe 1,2,3,4,5,4,3,2,1 = 25 palline
+    board.className = 'tree';
+    const rows = [1,2,3,4,5,4,3,2,1];
+    let d = 1;
+    rows.forEach(n => {
+      const r = document.createElement('div'); r.className = 'row';
+      for (let i = 0; i < n; i++) r.appendChild(tile(d++));
+      board.appendChild(r);
+    });
+  } else {
+    board.className = 'grid';
+    for (let d = 1; d <= TOTAL; d++) board.appendChild(tile(d));
+  }
+
+  function tile(d) {
+    const el = document.createElement('div');
+    const open = d <= OPEN;
+    el.className = 'tile ' + (open ? 'open' : 'lock') + (d === TODAY ? ' today' : '') + (d === TOTAL ? ' special' : '');
+    el.innerHTML = `<span class="n">${d}</span><span class="ic">${open ? (ICON[d] || '🎁') : ''}</span>`;
+    return el;
+  }
+</script>
+</body>
+</html>

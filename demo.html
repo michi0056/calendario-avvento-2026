@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Calendario dell'Avvento</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <h1>🎄 Calendario dell'Avvento 2026</h1>
+  <p>Una sorpresa ogni giorno, fino a Natale</p>
+  <div class="stars">✦ ✦ ✦</div>
+</header>
+<main>
+  <section id="gift-setup" class="card">
+    <h2>Prepara i regali</h2>
+    <p class="hint">Dopo il salvataggio non potrai più modificarli. Le porte 1–23 vengono assegnate a caso, la 24 la scegli tu.</p>
+    <div class="gift-item"><select><option>foto</option></select><input value="Passeggiata al lago"><textarea rows="2">Una foto del nostro primo giorno insieme</textarea><label class="meta"><input type="checkbox"> Regalo del 24 (fisso)</label></div>
+    <div class="gift-item"><select><option>audio</option></select><input value="Messaggio vocale"><textarea rows="2">Ascolta piano, con una tazza di tè</textarea><label class="meta"><input type="checkbox" checked> Regalo del 24 (fisso)</label></div>
+    <div class="row"><button>+ Aggiungi regalo</button><button class="primary">Salva e blocca</button></div>
+  </section>
+
+  <section id="calendar">
+    <div class="grid" id="grid">
+      <div class="dow">Lun</div><div class="dow">Mar</div><div class="dow">Mer</div>
+      <div class="dow">Gio</div><div class="dow">Ven</div><div class="dow">Sab</div><div class="dow">Dom</div>
+    </div>
+    <div class="card panel" id="panel">
+      <span class="tag">Aperto</span>
+      <h2>Giorno 4</h2>
+      <div class="photo-ph" style="height:200px;border-radius:10px;margin-bottom:10px;background:linear-gradient(135deg,#7aa48a,#d9a441 60%,#b8322a);display:flex;align-items:center;justify-content:center;color:#fff8ec;font-family:system-ui;">📷 Foto di esempio</div>
+      <p class="welcome-line">Buon inizio di settimana, con un po' di magia ✨</p>
+      <blockquote>Chi ama aspetta anche le cose semplici.</blockquote>
+    </div>
+  </section>
+
+  <section id="welcome" class="card">
+    <h2>Frasi benvenuto</h2>
+    <p class="hint">Ogni giorno si apre con una frase scelta a caso. La stessa non torna prima di 3 giorni.</p>
+    <ul style="padding-left:18px">
+      <li>Buon inizio di settimana, con un po' di magia ✨ <button>✕</button></li>
+      <li>Oggi il cuore è più caldo del camino 🔥 <button>✕</button></li>
+      <li>Piccoli passi, grandi sorprese 🎁 <button>✕</button></li>
+    </ul>
+    <div class="row"><input placeholder="Scrivi una nuova frase"><button>Aggiungi</button></div>
+  </section>
+
+  <section id="archive" class="card">
+    <h2>📦 Archivio regali</h2>
+    <p class="hint">Disponibile a calendario completato.</p>
+    <div class="archive-item"><strong>📷 Passeggiata al lago</strong><div>Una foto del nostro primo giorno insieme</div></div>
+    <div class="archive-item"><strong>🎵 Messaggio vocale</strong><div>Ascolta piano, con una tazza di tè</div></div>
+  </section>
+</main>
+<footer>Sito privato · si sblocca ogni giorno alle 04:00 (ora di Roma)</footer>
+
+<script>
+  const v = new URLSearchParams(location.search).get('view') || 'calendar';
+  const show = id => document.getElementById(id);
+  const sections = {calendar:['calendar'], setup:['gift-setup'], welcome:['welcome'], archive:['archive'], all:['gift-setup','calendar','welcome','archive']};
+  document.querySelectorAll('main > section').forEach(s => s.style.display = 'none');
+  (sections[v]||sections.calendar).forEach(id => document.getElementById(id).style.display = 'block');
+
+  const ICON = {1:'📷',2:'✉️',3:'🎵',4:'💌',5:'🎁',6:'✉️',7:'🔗'};
+  const grid = show('grid');
+  grid.appendChild(Object.assign(document.createElement('div'),{className:'day empty'}));
+  for(let d=1; d<=24; d++){
+    const el = document.createElement('div');
+    const open = d <= 4;
+    el.className = 'day ' + (open ? 'open c' + ((d%3)+1) : 'lock') + (d===4?' today':'') + (d===24?' special':'');
+    el.innerHTML = `<span class="n">${d}</span><span class="ic">${open?ICON[d]||'🎁':''}</span>`;
+    grid.appendChild(el);
+  }
+  if (v === 'burst') {
+    const wrap = document.createElement('div'); wrap.className = 'burst';
+    const e = ['✨','🎄','❄️','⭐','🎁'];
+    const pos = [[-120,-90],[90,-140],[-60,-150],[140,-40],[-170,-20],[30,-170],[160,-110],[-100,-200],[60,-60],[-30,-120],[110,-180],[-150,-80]];
+    pos.forEach((q,i)=>{ const s=document.createElement('span'); s.textContent=e[i%5];
+      s.style.setProperty('--x', q[0]+'px'); s.style.setProperty('--y', q[1]+'px');
+      s.style.animationDelay='-0.55s'; s.style.animationPlayState='paused'; wrap.appendChild(s); });
+    document.body.appendChild(wrap);
+    document.querySelectorAll('main > section').forEach(s => s.style.display='none');
+    document.getElementById('calendar').style.display='block';
+  }
+</script>
+</body>
+</html>

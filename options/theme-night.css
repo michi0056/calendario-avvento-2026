@@ -1,0 +1,10 @@
+body{background:radial-gradient(ellipse at top,#243a6b,#0b1230 70%);color:#f3e7c4}
+body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#f3c969 1px,transparent 1.5px);background-size:120px 120px,180px 180px;background-position:0 0,60px 90px;opacity:.5;pointer-events:none}
+header h1,header p,footer,.label{color:#f3e7c4}
+.grid{position:relative;z-index:1;gap:16px}
+.day{background:rgba(255,255,255,.04);border:2px solid #3e5a95;border-radius:50%;color:#f3e7c4}
+.day.open{border-color:#f3c969;box-shadow:0 0 18px rgba(243,201,105,.5);background:rgba(243,201,105,.12)}
+.day.lock{opacity:.5}
+.day.special{background:#b8322a;border-color:#f3c969}
+.panel{background:rgba(20,30,70,.9);border:1px solid #f3c969;color:#f3e7c4;position:relative;z-index:1}
+.tag{background:#f3c969;color:#0b1230}

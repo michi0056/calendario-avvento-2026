@@ -1,0 +1,43 @@
+html,body{background:#003b43}
+.grid{display:block;position:relative;width:100%;max-width:640px;aspect-ratio:1/1;margin:0 auto;background:url("img/tree.png") center/contain no-repeat}
+.grid .empty{display:none}
+.day{position:absolute;width:9.84%;aspect-ratio:1/1;background:transparent;padding:0}
+.day:hover{transform:none}
+.day .n{display:none}
+.day .ic{font-size:2.2rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.day.lock{background:rgba(0,40,45,.55);border-radius:6px}
+.day.lock .ic::before{content:""}
+.day.today{outline:3px dashed #f3c969;border-radius:6px}
+.panel{background:#fff8e7;border:3px solid #d9a441}
+header h1,header p,footer{color:#f7f2e0}
+.day:nth-child(2){left:45.03%;top:5.43%}
+.day:nth-child(3){left:45.03%;top:16.82%}
+.day:nth-child(4){left:38.82%;top:28.21%}
+.day:nth-child(5){left:50.98%;top:28.21%}
+.day:nth-child(6){left:31.31%;top:39.60%}
+.day:nth-child(7){left:45.03%;top:39.60%}
+.day:nth-child(8){left:56.94%;top:39.60%}
+.day:nth-child(9){left:27.17%;top:50.98%}
+.day:nth-child(10){left:40.11%;top:50.98%}
+.day:nth-child(11){left:50.98%;top:50.98%}
+.day:nth-child(12){left:62.89%;top:50.98%}
+.day:nth-child(13){left:20.96%;top:62.37%}
+.day:nth-child(14){left:33.13%;top:62.37%}
+.day:nth-child(15){left:45.03%;top:62.37%}
+.day:nth-child(16){left:56.94%;top:62.37%}
+.day:nth-child(17){left:69.10%;top:62.37%}
+.day:nth-child(18){left:15.01%;top:73.76%}
+.day:nth-child(19){left:27.17%;top:73.76%}
+.day:nth-child(20){left:39.08%;top:73.76%}
+.day:nth-child(21){left:50.98%;top:73.76%}
+.day:nth-child(22){left:62.89%;top:73.76%}
+.day:nth-child(23){left:75.05%;top:73.76%}
+.day:nth-child(24){left:33.13%;top:85.40%}
+.day:nth-child(25){left:45.03%;top:85.40%}
+.day:nth-child(26){left:56.94%;top:85.40%}
+/* Dettagli natalizi sulle porte aperte: bagliore dorato, senza animazioni continue */
+.day.open{filter:drop-shadow(0 0 5px rgba(243,201,105,.75))}
+.day.open .ic{font-size:2.4rem}
+.day.special.open .ic::after{content:"⭐";position:absolute;top:-6px;right:-4px;font-size:1rem}
+.day.today{filter:drop-shadow(0 0 8px #f3c969)}
+.stars{text-align:center;color:#f3c969;letter-spacing:6px}

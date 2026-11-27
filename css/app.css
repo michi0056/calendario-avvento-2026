@@ -70,3 +70,71 @@ footer{text-align:center;color:#f7efe2;opacity:.6;font-size:.8rem;margin-top:24p
   #grid{gap:6px}
   .day .n{font-size:1.1rem}
 }
+
+/* Tema natalizio: colori alternati, sobri */
+.day.open.c1{background:#b8322a;color:#fff8ec}
+.day.open.c1 .n{color:#fff8ec}
+.day.open.c2{background:#2f6b4f;color:#fff8ec}
+.day.open.c2 .n{color:#f3e3b5}
+.day.open.c3{background:#f7efe2;color:var(--ink);box-shadow:0 3px 0 #d9a441}
+.day.open.c3 .n{color:#2f6b4f}
+.day.open .ic{font-size:1.2rem}
+.day.lock{background:#4a3d33}
+.day.lock .n{opacity:.6}
+.day.today{outline:3px solid #f3c969;box-shadow:0 0 14px rgba(243,201,105,.55)}
+.stars{text-align:center;color:#f3c969;letter-spacing:6px;margin:4px 0 0;font-size:.9rem}
+
+/* ===== Calendario ad albero, a tutto schermo ===== */
+html,body{height:100%;margin:0;background:#003b43}
+body{font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+header.top{position:fixed;top:0;left:0;right:0;text-align:center;z-index:5;padding:10px;color:#f7f2e0;pointer-events:none}
+header.top h1{margin:0;font-size:clamp(1.1rem,3vw,1.7rem);text-shadow:0 2px 6px #000}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.tree{position:relative;width:min(100vw,100vh);aspect-ratio:1/1;background:url("img/tree.png") center/contain no-repeat}
+.tree .day{position:absolute;width:9.84%;aspect-ratio:1/1;background:transparent;box-shadow:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.tree .day:hover{transform:scale(1.06)}
+.tree .day .n{display:none}
+.tree .day .ic{font-size:clamp(1rem,3vw,2.2rem);filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.tree .day.lock{background:rgba(0,40,45,.5);border-radius:8px}
+.tree .day.lock .ic{font-size:clamp(.9rem,2.4vw,1.5rem);opacity:.9}
+.tree .day.open{filter:drop-shadow(0 0 5px rgba(243,201,105,.8))}
+.tree .day.today{outline:3px dashed #f3c969;border-radius:8px}
+.tree .day.special.open .ic::after{content:"⭐";position:absolute;top:-4px;right:-2px;font-size:.9rem}
+/* Finestra del contenuto sopra l'albero */
+.modal{position:fixed;inset:0;background:rgba(0,20,25,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal-box{position:relative;background:#fff8e7;border:3px solid #d9a441;border-radius:16px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.modal .close{position:absolute;top:8px;right:10px;border:0;background:#b8322a;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer}
+.modal .tag{display:inline-block;font-size:.75rem;background:#2f6b4f;color:#fff;padding:2px 9px;border-radius:99px;margin-bottom:8px;font-family:system-ui,sans-serif}
+.modal h2{margin:0 0 8px;color:#b8322a}
+.modal blockquote{margin:0;font-size:1.1rem;line-height:1.5;font-style:italic}
+.modal .photo{width:100%;max-height:340px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+.modal .welcome-line{font-style:italic;color:#6b5d50;margin:0 0 10px}
+.modal .link-btn{display:inline-block;margin-top:10px;padding:10px 14px;background:#2f6b4f;color:#fff;border-radius:8px;text-decoration:none;font-family:system-ui,sans-serif}
+.modal audio{width:100%;margin-top:8px}
+/* Festa leggera, una volta sola */
+.burst{z-index:30}
+.tree .day:nth-child(1){left:45.03%;top:5.43%}
+.tree .day:nth-child(2){left:45.03%;top:16.82%}
+.tree .day:nth-child(3){left:38.82%;top:28.21%}
+.tree .day:nth-child(4){left:50.98%;top:28.21%}
+.tree .day:nth-child(5){left:31.31%;top:39.60%}
+.tree .day:nth-child(6){left:45.03%;top:39.60%}
+.tree .day:nth-child(7){left:56.94%;top:39.60%}
+.tree .day:nth-child(8){left:27.17%;top:50.98%}
+.tree .day:nth-child(9){left:40.11%;top:50.98%}
+.tree .day:nth-child(10){left:50.98%;top:50.98%}
+.tree .day:nth-child(11){left:62.89%;top:50.98%}
+.tree .day:nth-child(12){left:20.96%;top:62.37%}
+.tree .day:nth-child(13){left:33.13%;top:62.37%}
+.tree .day:nth-child(14){left:45.03%;top:62.37%}
+.tree .day:nth-child(15){left:56.94%;top:62.37%}
+.tree .day:nth-child(16){left:69.10%;top:62.37%}
+.tree .day:nth-child(17){left:15.01%;top:73.76%}
+.tree .day:nth-child(18){left:27.17%;top:73.76%}
+.tree .day:nth-child(19){left:39.08%;top:73.76%}
+.tree .day:nth-child(20){left:50.98%;top:73.76%}
+.tree .day:nth-child(21){left:62.89%;top:73.76%}
+.tree .day:nth-child(22){left:75.05%;top:73.76%}
+.tree .day:nth-child(23){left:33.13%;top:85.40%}
+.tree .day:nth-child(24){left:45.03%;top:85.40%}
+.tree .day:nth-child(25){left:56.94%;top:85.40%}

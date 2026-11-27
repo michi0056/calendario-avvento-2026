@@ -7,9 +7,8 @@
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<header>
+<header class="top">
   <h1>🎄 Calendario dell'Avvento 2026</h1>
-  <p id="welcome">Una sorpresa ogni giorno, fino a Natale</p>
 </header>
 
 <main>
@@ -33,7 +32,7 @@
   <!-- Configurazione regali: solo al primo accesso, poi bloccata -->
   <section id="gift-setup" class="card hidden">
     <h2>Prepara i regali</h2>
-    <p class="hint">Aggiungi i regali. Dopo il salvataggio non potrai più modificarli: le porte 1–23 vengono assegnate a caso, la 24 la scegli tu.</p>
+    <p class="hint">Aggiungi i regali. Dopo il salvataggio non potrai più modificarli: le porte 1–24 vengono assegnate a caso, la 25 la scegli tu.</p>
     <div id="gift-form-area"></div>
     <div id="gift-list"></div>
     <div class="row">
@@ -43,16 +42,18 @@
     <p id="gift-error" class="error"></p>
   </section>
 
-  <!-- Calendario -->
+  <!-- Calendario ad albero a tutto schermo -->
   <section id="calendar-section" class="hidden">
-    <div class="grid" id="grid">
-      <div class="dow">Lun</div><div class="dow">Mar</div><div class="dow">Mer</div>
-      <div class="dow">Gio</div><div class="dow">Ven</div><div class="dow">Sab</div><div class="dow">Dom</div>
+    <div class="stage">
+      <div class="tree" id="grid"></div>
     </div>
-    <div class="card panel" id="panel">
-      <span class="tag" id="tag"></span>
-      <h2 id="ptitle"></h2>
-      <div id="pbody"></div>
+    <div class="modal hidden" id="panel" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <button class="close" id="close" aria-label="Chiudi">✕</button>
+        <span class="tag" id="tag"></span>
+        <h2 id="ptitle"></h2>
+        <div id="pbody"></div>
+      </div>
     </div>
   </section>
 

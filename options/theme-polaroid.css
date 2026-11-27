@@ -1,0 +1,11 @@
+body{background:#b98b5c url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><circle cx='8' cy='8' r='2' fill='%238a5d33' opacity='.4'/><circle cx='28' cy='30' r='3' fill='%23a06c3e' opacity='.4'/></svg>")}
+.grid{gap:18px}
+.day{background:#fff;padding:10px 10px 22px;box-shadow:0 6px 12px rgba(0,0,0,.3);aspect-ratio:auto;height:auto;min-height:110px}
+.day:nth-child(odd){transform:rotate(-2deg)}
+.day:nth-child(even){transform:rotate(2deg)}
+.day:hover{transform:rotate(0) scale(1.04)}
+.day:before{content:"📌";position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:1.1rem;z-index:3}
+.day.lock{background:#eee5d8}
+.day.lock .n{color:#9a8b7c}
+.day.special{background:#fff6ce}
+.panel{background:#fff;transform:rotate(-1deg);box-shadow:0 10px 20px rgba(0,0,0,.35)}

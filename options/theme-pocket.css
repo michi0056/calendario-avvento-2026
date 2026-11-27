@@ -1,0 +1,9 @@
+body{background:#d8b98f url("img/pocket.png") no-repeat center top/contain,#d8b98f;background-blend-mode:normal}
+body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(90deg,transparent 0 40px,rgba(90,60,30,.08) 40px 42px);pointer-events:none}
+.grid{gap:14px}
+.day{background:#c49a6c;border-radius:6px 6px 14px 14px;box-shadow:inset 0 0 0 3px rgba(255,240,210,.5),inset 0 -12px 0 rgba(0,0,0,.12);color:#fff7e8}
+.day.open{background:#f3e0bf;color:#5a3b1e}
+.day.open:after{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:#b78a5a;border-radius:6px 6px 0 0}
+.day.lock{opacity:.85}
+.day.special{background:#b8322a;color:#fff7e8}
+.panel{background:#fff7e8;border:3px dashed #b78a5a}

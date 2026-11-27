@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opzione calendario</title>
+<link rel="stylesheet" href="engine.css">
+<link id="theme" rel="stylesheet" href="">
+</head><body>
+<div id="app"></div>
+<script>
+  const t = new URLSearchParams(location.search).get("theme") || "pocket";
+  document.getElementById("theme").href = "theme-" + t + ".css";
+</script>
+<script src="engine.js"></script>
+</body></html>

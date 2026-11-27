@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo albero</title>
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="engine.css">
+<link rel="stylesheet" href="theme-tree.css">
+<style>
+  .hidden2{display:none!important}
+  main section.card{max-width:640px;margin:18px auto}
+  .grid .day.open{color:inherit}
+  .xmas-line{color:#2f6b4f;font-weight:bold}
+</style>
+</head><body class="theme-tree">
+<body class="theme-tree">
+<div id="extra">
+<section id="setup" class="card">
+    <h2>Prepara i regali</h2>
+    <p class="hint">Dopo il salvataggio non potrai più modificarli. Le porte 1–24 vengono assegnate a caso, la 25 la scegli tu.</p>
+    <div class="gift-item"><select><option>📷 foto</option></select><input value="Passeggiata al lago"><textarea rows="2">Una foto del nostro primo giorno insieme</textarea><label class="meta"><input type="checkbox"> Regalo del 25 (fisso)</label></div>
+    <div class="gift-item"><select><option>🎵 audio</option></select><input value="Messaggio vocale"><textarea rows="2">Ascolta piano, con una tazza di tè</textarea><label class="meta"><input type="checkbox" checked> Regalo del 25 (fisso)</label></div>
+    <div class="row"><button>+ Aggiungi regalo</button><button class="primary">Salva e blocca</button></div>
+  </section>
+
+  <section id="welcome" class="card">
+    <h2>🔔 Frasi benvenuto</h2>
+    <p class="hint">Ogni giorno si apre con una frase scelta a caso. La stessa non torna prima di 3 giorni.</p>
+    <ul style="padding-left:18px">
+      <li class="xmas-line">Buon inizio di settimana, con un po' di magia ✨ <button>✕</button></li>
+      <li>Oggi il cuore è più caldo del camino 🔥 <button>✕</button></li>
+      <li>Piccoli passi, grandi sorprese 🎁 <button>✕</button></li>
+      <li>Che la neve ti porti buone notizie ❄️ <button>✕</button></li>
+    </ul>
+    <div class="row"><input placeholder="Scrivi una nuova frase"><button>Aggiungi</button></div>
+  </section>
+
+  <section id="archive" class="card">
+    <h2>📦 Archivio regali</h2>
+    <p class="hint">Disponibile a calendario completato.</p>
+    <div class="archive-item"><strong>📷 Passeggiata al lago</strong><div>Una foto del nostro primo giorno insieme</div></div>
+    <div class="archive-item"><strong>🎵 Messaggio vocale</strong><div>Ascolta piano, con una tazza di tè</div></div>
+  </section>
+</div>
+<script src="engine.js"></script>
+<script>
+  const view = new URLSearchParams(location.search).get("view") || "calendar";
+  const extra = document.getElementById("extra");
+  const mainEl = document.querySelector("main");
+  const footEl = document.querySelector("footer");
+  const showOnly = id => { document.querySelectorAll("#extra > section").forEach(x => x.style.display = x.id === id ? "block" : "none"); };
+  if (view === "calendar") { document.querySelectorAll("#extra > section").forEach(x => x.style.display = "none"); }
+  else { mainEl.style.display = "none"; footEl.style.display = "none"; showOnly(view); }
+  if (view === "burst") { mainEl.style.display = ""; footEl.style.display = ""; document.querySelectorAll("#extra > section").forEach(x => x.style.display = "none"); }
+</script>
+<script>
+  // Forza la vista: per la schermata dell'animazione, congela un'esplosione a metà
+  if (new URLSearchParams(location.search).get("view") === "burst") {
+    const w = document.createElement("div"); w.className = "burst";
+    const e = ["✨","🎄","❄️","⭐","🎁"];
+    const pos = [[-120,-90],[90,-140],[-60,-150],[140,-40],[-170,-20],[30,-170],[160,-110],[-100,-200],[60,-60],[-30,-120],[110,-180],[-150,-80]];
+    pos.forEach((q,i)=>{ const s=document.createElement("span"); s.textContent=e[i%5];
+      s.style.setProperty("--x",q[0]+"px"); s.style.setProperty("--y",q[1]+"px");
+      s.style.animationDelay="-0.55s"; s.style.animationPlayState="paused"; w.appendChild(s); });
+    document.body.appendChild(w);
+  }
+</script>
+</body></html>
