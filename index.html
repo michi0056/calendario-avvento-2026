@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario dell'Avvento 2026</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <h1>🎄 Calendario dell'Avvento 2026</h1>
+  <p id="welcome">Una sorpresa ogni giorno, fino a Natale</p>
+</header>
+
+<main>
+  <!-- Schermata di accesso -->
+  <section id="login" class="card hidden">
+    <h2>Accedi</h2>
+    <form id="login-form">
+      <input type="email" id="email" placeholder="Email" required autocomplete="username">
+      <input type="password" id="password" placeholder="Password" required autocomplete="current-password">
+      <button type="submit">Entra</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </section>
+
+  <!-- Configurazione Firebase mancante -->
+  <section id="setup-needed" class="card hidden">
+    <h2>Manca la configurazione</h2>
+    <p>Inserisci i dati Firebase in <code>js/firebase-config.js</code> (vedi la guida).</p>
+  </section>
+
+  <!-- Configurazione regali: solo al primo accesso, poi bloccata -->
+  <section id="gift-setup" class="card hidden">
+    <h2>Prepara i regali</h2>
+    <p class="hint">Aggiungi i regali. Dopo il salvataggio non potrai più modificarli: le porte 1–23 vengono assegnate a caso, la 24 la scegli tu.</p>
+    <div id="gift-form-area"></div>
+    <div id="gift-list"></div>
+    <div class="row">
+      <button id="gift-add">+ Aggiungi regalo</button>
+      <button id="gift-save" class="primary">Salva e blocca</button>
+    </div>
+    <p id="gift-error" class="error"></p>
+  </section>
+
+  <!-- Calendario -->
+  <section id="calendar-section" class="hidden">
+    <div class="grid" id="grid">
+      <div class="dow">Lun</div><div class="dow">Mar</div><div class="dow">Mer</div>
+      <div class="dow">Gio</div><div class="dow">Ven</div><div class="dow">Sab</div><div class="dow">Dom</div>
+    </div>
+    <div class="card panel" id="panel">
+      <span class="tag" id="tag"></span>
+      <h2 id="ptitle"></h2>
+      <div id="pbody"></div>
+    </div>
+  </section>
+
+  <!-- Sezione Frasi benvenuto -->
+  <section id="welcome-section" class="card hidden">
+    <h2>Frasi benvenuto</h2>
+    <p class="hint">Ogni giorno si apre con una di queste frasi, scelta a caso. La stessa frase non torna prima di 3 giorni.</p>
+    <ul id="phrase-list"></ul>
+    <div class="row">
+      <input type="text" id="phrase-input" placeholder="Scrivi una nuova frase">
+      <button id="phrase-add">Aggiungi</button>
+    </div>
+  </section>
+
+  <!-- Archivio: si apre solo a calendario completato -->
+  <section id="archive-section" class="card hidden">
+    <h2>📦 Archivio regali</h2>
+    <p class="hint">Disponibile a calendario completato.</p>
+    <div id="archive-list"></div>
+  </section>
+</main>
+
+<footer>Sito privato · si sblocca ogni giorno alle 04:00 (ora di Roma)</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
