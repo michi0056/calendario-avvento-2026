@@ -142,3 +142,18 @@ header.top h1{margin:0;font-size:clamp(1.1rem,3vw,1.7rem);text-shadow:0 2px 6px 
 .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:10;background:#f7efe2;color:#2b2420;border:0;border-radius:99px;padding:10px 18px;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer;font-family:system-ui,sans-serif}
 #extras-modal .modal-box{text-align:left}
 #extras-modal .modal-box > section{margin:0}
+
+/* Schermata di accesso a tutto schermo con l'albero */
+.login-screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 14px;background:#003b43 url("img/tree.png") center/min(100vw,100vh) no-repeat;z-index:4;overflow:auto}
+.login-screen.hidden{display:none!important}
+.login-top{text-align:center;color:#f7f2e0;text-shadow:0 2px 6px #000}
+.login-top h1{margin:0;font-size:clamp(1.3rem,4vw,2rem)}
+.login-phrase{margin:6px 0 0;font-style:italic}
+.login-card{background:#fff8e7;border:3px solid #d9a441;border-radius:16px;padding:18px;width:100%;max-width:340px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.login-card form{display:flex;flex-direction:column;gap:10px}
+/* Pop-up del giorno a tutto schermo */
+#panel .modal-box{width:100%;height:100%;max-width:none;max-height:none;border-radius:0;border:0;padding:28px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+#panel .modal-box #pbody{width:100%;max-width:640px}
+#panel .modal-box h2{font-size:clamp(1.4rem,4vw,2.2rem)}
+#panel .modal-box .photo{max-height:52vh}
+#panel .close{top:16px;right:16px;width:44px;height:44px;font-size:1.2rem}

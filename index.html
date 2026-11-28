@@ -12,15 +12,21 @@
 </header>
 
 <main>
-  <!-- Schermata di accesso -->
-  <section id="login" class="card hidden">
-    <h2>Accedi</h2>
-    <form id="login-form">
-      <input type="email" id="email" placeholder="Email" required autocomplete="username">
-      <input type="password" id="password" placeholder="Password" required autocomplete="current-password">
-      <button type="submit">Entra</button>
-      <p id="login-error" class="error"></p>
-    </form>
+  <!-- Schermata di accesso: albero, frase e titolo -->
+  <section id="login" class="login-screen hidden">
+    <div class="login-top">
+      <h1>🎄 Calendario dell'Avvento 2026</h1>
+      <p class="login-phrase">Ogni porta custodisce una piccola sorpresa ✨</p>
+    </div>
+    <div class="login-card">
+      <form id="login-form">
+        <input type="email" id="email" placeholder="Email" required autocomplete="username">
+        <input type="password" id="password" placeholder="Password" required autocomplete="current-password">
+        <button type="submit">Entra</button>
+        <button type="button" id="signup-btn" class="hidden">Crea account</button>
+        <p id="login-error" class="error"></p>
+      </form>
+    </div>
   </section>
 
   <!-- Configurazione Firebase mancante -->
@@ -32,9 +38,16 @@
   <!-- Configurazione regali: solo al primo accesso, poi bloccata -->
   <section id="gift-setup" class="card hidden">
     <h2>Prepara i regali</h2>
-    <p class="hint">Aggiungi i regali. Dopo il salvataggio non potrai più modificarli: le porte 1–24 vengono assegnate a caso, la 25 la scegli tu.</p>
+    <p class="hint">Aggiungi i regali e le frasi. Dopo il salvataggio non potrai più modificarli: le porte 1–24 vengono assegnate a caso, la 25 la scegli tu.</p>
     <div id="gift-form-area"></div>
     <div id="gift-list"></div>
+    <h3>🔔 Frasi benvenuto</h3>
+    <p class="hint">Scrivi almeno 4 frasi. Dopo il salvataggio non potrai più aggiungerne, modificarne o eliminarne. Ogni giorno ne esce una a caso, e la stessa non torna prima di 3 giorni.</p>
+    <ul id="phrase-draft" style="padding-left:18px"></ul>
+    <div class="row">
+      <input type="text" id="phrase-new" placeholder="Scrivi una frase">
+      <button id="phrase-new-add">+ Aggiungi frase</button>
+    </div>
     <div class="row">
       <button id="gift-add">+ Aggiungi regalo</button>
       <button id="gift-save" class="primary">Salva e blocca</button>
@@ -64,12 +77,8 @@
       <button class="close" id="close-extras" aria-label="Chiudi">✕</button>
   <section id="welcome-section" class="hidden">
     <h2>Frasi benvenuto</h2>
-    <p class="hint">Ogni giorno si apre con una di queste frasi, scelta a caso. La stessa frase non torna prima di 3 giorni.</p>
+    <p class="hint">Le frasi sono state scelte al momento della configurazione e sono bloccate. Ogni giorno ne esce una a caso, e la stessa non torna prima di 3 giorni.</p>
     <ul id="phrase-list"></ul>
-    <div class="row">
-      <input type="text" id="phrase-input" placeholder="Scrivi una nuova frase">
-      <button id="phrase-add">Aggiungi</button>
-    </div>
   </section>
 
   <!-- Archivio: si apre solo a calendario completato -->

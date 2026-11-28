@@ -1,7 +1,7 @@
 import { isConfigured, db } from "./firebase.js";
-import { watchUser, login, logout } from "./auth.js";
+import { watchUser, login, logout, signup } from "./auth.js";
 import { openDoors, assignRandom } from "./schedule.js";
-import { TOTAL_DAYS, MIN_REUSE_GAP } from "./firebase-config.js";
+import { TOTAL_DAYS, MIN_REUSE_GAP, ALLOW_SIGNUP } from "./firebase-config.js";
 import {
   doc, getDoc, setDoc, collection, addDoc, getDocs, onSnapshot, deleteDoc, updateDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -14,6 +14,7 @@ let uid = null;
 let gifts = [];          // regali caricati
 let setupDoc = null;     // { locked, assignments }
 let phrases = [];        // frasi benvenuto { id, text }
+let draftPhrases = [];   // frasi scritte durante la configurazione iniziale
 let days = {};           // giorni già sbloccati { day: { phraseId, giftId } }
 let unsubs = [];
 
@@ -30,6 +31,18 @@ if (!isConfigured) {
   });
 }
 
+if (ALLOW_SIGNUP) $("signup-btn").classList.remove("hidden");
+$("signup-btn").addEventListener("click", async () => {
+  $("login-error").textContent = "";
+  try {
+    await signup($("email").value.trim(), $("password").value);
+  } catch (err) {
+    $("login-error").textContent = err.code === "auth/weak-password"
+      ? "La password deve avere almeno 6 caratteri."
+      : "Non è stato possibile creare l'account (forse esiste già).";
+  }
+});
+
 $("login-form").addEventListener("submit", async e => {
   e.preventDefault();
   $("login-error").textContent = "";
@@ -42,7 +55,7 @@ $("login-form").addEventListener("submit", async e => {
 
 // ---------- Helpers di visualizzazione ----------
 function hideAll() {
-  ["login", "setup-needed", "gift-setup", "calendar-section", "welcome-section", "archive-section"]
+  ["login", "setup-needed", "gift-setup", "calendar-section", "welcome-section", "archive-section", "open-extras"]
     .forEach(id => $(id).classList.add("hidden"));
 }
 function show(id) { $(id).classList.remove("hidden"); }
@@ -71,7 +84,25 @@ async function renderGiftSetup() {
   const existing = await getDocs(giftsCol());
   draftGifts = existing.docs.map(d => ({ id: d.id, ...d.data() }));
   paintDrafts();
+  paintPhraseDraft();
 }
+
+function paintPhraseDraft() {
+  $("phrase-draft").innerHTML = draftPhrases.map((t, i) =>
+    `<li>${esc(t)} <button data-pi="${i}">✕</button></li>`).join("");
+  $("phrase-draft").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    draftPhrases.splice(Number(b.dataset.pi), 1);
+    paintPhraseDraft();
+  }));
+}
+
+$("phrase-new-add").addEventListener("click", () => {
+  const t = $("phrase-new").value.trim();
+  if (!t) return;
+  draftPhrases.push(t);
+  $("phrase-new").value = "";
+  paintPhraseDraft();
+});
 
 function paintDrafts() {
   const list = $("gift-list");
@@ -120,6 +151,7 @@ $("gift-save").addEventListener("click", async () => {
   if (valid.length < 2) { err.textContent = "Inserisci almeno 2 regali."; return; }
   const fixed = valid.filter(g => g.last);
   if (fixed.length !== 1) { err.textContent = "Scegli esattamente un regalo per il 25."; return; }
+  if (draftPhrases.length < 4) { err.textContent = "Scrivi almeno 4 frasi benvenuto."; return; }
   if (!confirm("Salvo e blocco la configurazione? Dopo non sarà più modificabile.")) return;
 
   $("gift-save").disabled = true;
@@ -131,6 +163,7 @@ $("gift-save").addEventListener("click", async () => {
     });
     ids.push({ id: ref.id, last: !!g.last });
   }
+  for (const t of draftPhrases) await addDoc(phrasesCol(), { text: t });
   // Assegnazione: 25 fisso, 1–24 casuali tra gli altri (con intervallo minimo se pochi regali)
   const fixedId = ids.find(x => x.last).id;
   const others = ids.filter(x => !x.last).map(x => x.id);
@@ -213,19 +246,11 @@ function paintPhrases() {
   ul.innerHTML = "";
   phrases.forEach(p => {
     const li = document.createElement("li");
-    li.innerHTML = `${esc(p.text)} <button data-id="${p.id}">✕</button>`;
+    li.textContent = p.text;
     ul.appendChild(li);
   });
-  ul.querySelectorAll("button").forEach(b => b.addEventListener("click", () =>
-    deleteDoc(doc(db, "users", uid, "phrases", b.dataset.id))));
 }
 
-$("phrase-add").addEventListener("click", async () => {
-  const text = $("phrase-input").value.trim();
-  if (!text) return;
-  await addDoc(phrasesCol(), { text });
-  $("phrase-input").value = "";
-});
 
 // Sblocca il giorno di oggi: sceglie frase e regalo una sola volta, poi restano fissi
 async function ensureDayUnlocked(d) {

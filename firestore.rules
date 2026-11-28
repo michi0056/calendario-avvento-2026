@@ -1,8 +1,37 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
-    match /users/{uid}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function isSetupDone(uid) {
+      return exists(/databases/$(db)/documents/users/$(uid)/meta/setup);
+    }
+
+    // Configurazione: creabile una sola volta, poi bloccata
+    match /users/{uid}/meta/setup {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && !isSetupDone(uid);
+      allow update, delete: if false;
+    }
+
+    // Regali e frasi: inseribili solo prima della configurazione, poi sola lettura
+    match /users/{uid}/gifts/{id} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && !isSetupDone(uid);
+      allow update, delete: if false;
+    }
+    match /users/{uid}/phrases/{id} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && !isSetupDone(uid);
+      allow update, delete: if false;
+    }
+
+    // Giorni sbloccati: l'app li scrive una volta sola, il resto è sola lettura
+    match /users/{uid}/days/{day} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && isSetupDone(uid);
+      allow update, delete: if false;
     }
   }
 }
