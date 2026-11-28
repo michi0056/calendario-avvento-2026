@@ -145,6 +145,7 @@ $("gift-save").addEventListener("click", async () => {
 function startCalendar() {
   show("calendar-section");
   show("welcome-section");
+  show("open-extras");
   buildGrid();
   listenDays();
   listenPhrases();
@@ -327,3 +328,8 @@ function esc(s) {
 
 // Logout non ancora nell'interfaccia: disponibile se serve, es. da console
 window.logout = logout;
+
+// Finestra frasi e archivio
+$("open-extras").addEventListener("click", () => $("extras-modal").classList.remove("hidden"));
+$("close-extras").addEventListener("click", () => $("extras-modal").classList.add("hidden"));
+$("extras-modal").addEventListener("click", e => { if (e.target.id === "extras-modal") $("extras-modal").classList.add("hidden"); });

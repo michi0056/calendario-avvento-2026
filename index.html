@@ -57,8 +57,12 @@
     </div>
   </section>
 
-  <!-- Sezione Frasi benvenuto -->
-  <section id="welcome-section" class="card hidden">
+  <!-- Frasi e archivio: finestra aperta dal pulsante in basso -->
+  <button id="open-extras" class="fab hidden">✉️ Frasi e archivio</button>
+  <div class="modal hidden" id="extras-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="close" id="close-extras" aria-label="Chiudi">✕</button>
+  <section id="welcome-section" class="hidden">
     <h2>Frasi benvenuto</h2>
     <p class="hint">Ogni giorno si apre con una di queste frasi, scelta a caso. La stessa frase non torna prima di 3 giorni.</p>
     <ul id="phrase-list"></ul>
@@ -69,11 +73,13 @@
   </section>
 
   <!-- Archivio: si apre solo a calendario completato -->
-  <section id="archive-section" class="card hidden">
+  <section id="archive-section" class="hidden">
     <h2>📦 Archivio regali</h2>
     <p class="hint">Disponibile a calendario completato.</p>
     <div id="archive-list"></div>
   </section>
+    </div>
+  </div>
 </main>
 
 <footer>Sito privato · si sblocca ogni giorno alle 04:00 (ora di Roma)</footer>
