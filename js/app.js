@@ -115,6 +115,8 @@ function paintDrafts() {
       <input data-k="title" placeholder="Titolo" value="${esc(g.title || "")}">
       <textarea data-k="content" rows="2" placeholder="Frase, dedica o testo">${esc(g.content || "")}</textarea>
       <input data-k="link" placeholder="Link (foto, audio su Drive, ecc.)" value="${esc(g.link || "")}">
+      <input type="file" accept="image/*,audio/*" data-file="1">
+      <span class="meta">${g.fileName ? "📎 " + esc(g.fileName) : "Nessun file caricato (max 500 KB)"}</span>
       <label class="meta"><input type="checkbox" data-k="last" ${g.last ? "checked" : ""}> Questo è il regalo del 25 (fisso)</label>
       <button data-rm="${i}">Rimuovi</button>`;
     list.appendChild(row);
@@ -125,10 +127,70 @@ function paintDrafts() {
     syncDraft(e);
     paintDrafts();
   }));
+  list.querySelectorAll("[data-file]").forEach(el => el.addEventListener("change", loadFile));
   list.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => {
     draftGifts.splice(Number(b.dataset.rm), 1);
     paintDrafts();
   }));
+}
+
+const MAX_FILE_BYTES = 500 * 1024;
+
+function readAsDataUrl(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+
+// Riduce la foto finché entra nel limite (lato massimo e qualità diminuiscono a ogni passo)
+async function shrinkImage(file) {
+  const img = await new Promise((res, rej) => {
+    const i = new Image();
+    i.onload = () => res(i);
+    i.onerror = rej;
+    i.src = URL.createObjectURL(file);
+  });
+  let url = "";
+  for (const [side, q] of [[1280, 0.8], [1024, 0.7], [800, 0.6], [640, 0.5]]) {
+    const r = Math.min(1, side / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width * r);
+    c.height = Math.round(img.height * r);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    url = c.toDataURL("image/jpeg", q);
+    if (url.length * 0.75 <= MAX_FILE_BYTES) break;
+  }
+  return url;
+}
+
+async function loadFile(e) {
+  const err = $("gift-error");
+  err.textContent = "";
+  const file = e.target.files[0];
+  if (!file) return;
+  const idx = [...$("gift-list").children].indexOf(e.target.closest(".gift-item"));
+  if (!file.type.startsWith("image/") && file.size > MAX_FILE_BYTES) {
+    err.textContent = `"${file.name}" supera 500 KB. Comprimilo o usa un link.`;
+    e.target.value = "";
+    return;
+  }
+  try {
+    const dataUrl = file.type.startsWith("image/") ? await shrinkImage(file) : await readAsDataUrl(file);
+    if (dataUrl.length * 0.75 > MAX_FILE_BYTES) {
+      err.textContent = `"${file.name}" è ancora troppo grande dopo la compressione. Usa un file più piccolo o un link.`;
+      e.target.value = "";
+      return;
+    }
+    draftGifts[idx].link = dataUrl;
+    draftGifts[idx].fileName = file.name;
+    paintDrafts();
+  } catch {
+    err.textContent = "File non leggibile.";
+    e.target.value = "";
+  }
 }
 
 function syncDraft(e) {
