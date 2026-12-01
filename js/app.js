@@ -239,7 +239,6 @@ $("gift-save").addEventListener("click", async () => {
 // ---------- Calendario ----------
 function startCalendar() {
   show("calendar-section");
-  show("open-extras");
   buildGrid();
   listenDays();
   listenPhrases();
@@ -282,7 +281,7 @@ function paintGrid() {
     el.querySelector(".ic").textContent = isOpen ? ICON[giftTypeOf(d)] || "🎁" : "🔒";
   });
   // Apre automaticamente la porta di oggi la prima volta che la vedi
-  if (open > 0) ensureDayUnlocked(open);
+  if (open > 0) ensureDaysUnlocked(open);
 }
 
 function giftTypeOf(d) {
@@ -317,7 +316,20 @@ function paintPhrases() {
 async function ensureDayUnlocked(d) {
   if (days[d]) return;
   const phraseId = pickPhrase(d);
-  await setDoc(dayRef(d), { phraseId: phraseId || null, opened: true }, { merge: true });
+  days[d] = { phraseId: phraseId || null, opened: true };
+  await setDoc(dayRef(d), days[d], { merge: true });
+}
+
+// Assegna la frase a tutte le porte già aperte, in ordine, così ogni giorno ne ha una
+let ensuring = false;
+async function ensureDaysUnlocked(open) {
+  if (ensuring) return;
+  ensuring = true;
+  try {
+    for (let d = 1; d <= open; d++) await ensureDayUnlocked(d);
+  } finally {
+    ensuring = false;
+  }
 }
 
 // Frase casuale che non torna nei 3 giorni precedenti (MIN_REUSE_GAP)
