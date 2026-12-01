@@ -239,7 +239,6 @@ $("gift-save").addEventListener("click", async () => {
 // ---------- Calendario ----------
 function startCalendar() {
   show("calendar-section");
-  show("welcome-section");
   show("open-extras");
   buildGrid();
   listenDays();
