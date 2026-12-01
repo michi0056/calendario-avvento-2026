@@ -230,8 +230,9 @@ $("gift-save").addEventListener("click", async () => {
   const fixedId = ids.find(x => x.last).id;
   const others = ids.filter(x => !x.last).map(x => x.id);
   const assignments = assignRandom(others, { [TOTAL_DAYS]: fixedId });
-  await setDoc(setupRef(), { locked: true, assignments, createdAt: Date.now() });
-  setupDoc = { locked: true, assignments };
+  const createdAt = Date.now();
+  await setDoc(setupRef(), { locked: true, assignments, createdAt });
+  setupDoc = { locked: true, assignments, createdAt };
   hideAll();
   startCalendar();
 });
@@ -281,7 +282,6 @@ function paintGrid() {
     el.querySelector(".ic").textContent = isOpen ? ICON[giftTypeOf(d)] || "🎁" : "🔒";
   });
   // Apre automaticamente la porta di oggi la prima volta che la vedi
-  if (open > 0) ensureDaysUnlocked(open);
 }
 
 function giftTypeOf(d) {
@@ -293,6 +293,7 @@ function giftTypeOf(d) {
 function listenPhrases() {
   unsubs.push(onSnapshot(phrasesCol(), snap => {
     phrases = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    phraseCache = null;
     paintPhrases();
   }));
   unsubs.push(onSnapshot(giftsCol(), snap => {
@@ -320,7 +321,27 @@ async function ensureDayUnlocked(d) {
   await setDoc(dayRef(d), days[d], { merge: true });
 }
 
-// Assegna la frase a tutte le porte già aperte, in ordine, così ogni giorno ne ha una
+// Frase di ogni giorno, calcolata in modo fisso dalla configurazione (stesso risultato su tutti i dispositivi).
+// Nessuna scrittura nel database. Una frase non torna prima di MIN_REUSE_GAP giorni.
+let phraseCache = null;
+function phraseMap() {
+  if (phraseCache) return phraseCache;
+  if (!phrases.length || !setupDoc?.createdAt) return {};
+  let seed = Number(setupDoc.createdAt) % 2147483647 || 1;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const map = {};
+  const hist = [];
+  for (let d = 1; d <= TOTAL_DAYS; d++) {
+    const recent = new Set(hist.slice(-(MIN_REUSE_GAP - 1)));
+    let pool = phrases.filter(p => !recent.has(p.id));
+    if (!pool.length) pool = phrases;
+    const pick = pool[Math.floor(rnd() * pool.length)].id;
+    map[d] = pick;
+    hist.push(pick);
+  }
+  return (phraseCache = map);
+}
+
 let ensuring = false;
 async function ensureDaysUnlocked(open) {
   if (ensuring) return;
@@ -358,7 +379,7 @@ function openDay(d) {
 
   const giftId = setupDoc?.assignments?.[d];
   const g = gifts.find(x => x.id === giftId);
-  const phraseId = days[d]?.phraseId;
+  const phraseId = phraseMap()[d];
   const p = phrases.find(x => x.id === phraseId);
 
   let html = "";
